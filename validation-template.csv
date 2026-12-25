@@ -1,0 +1,14 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,"200 ASSIGNED, CRM holds 1","200 ASSIGNED, CRM holds 1",PASS,samples/normal.json
+T02,Missing or empty input,"400, CRM calls 1","400, CRM calls 1",PASS,Empty or invalid JSON
+T03,Constraint violation,"422, CRM calls 1","422, CRM calls 1",PASS,Missing/invalid: attempt
+T04,Corrected event after rejection,200,200,PASS,samples/corrected.json
+T05,Same event repeated 10 times,"10 x 409, 0 new calls","10 x 409, 0 new calls",PASS,Duplicate event_id
+T06,24 records sent 3 times,"24 x 200, 48 x 409, CRM 15, notify 5","24 x 200, 48 x 409, CRM 15, notify 5",PASS,routed-output.csv (first pass)
+T07,Outage: 3 events sent while mock is down,"[502, 502, 502], 3 dead letters","[502, 502, 502], 3 dead letters",PASS,EVENT-9103 EVENT-9201 EVENT-9202
+T08,Requeue while still down,"502, 3 dead letters","502, 3 dead letters",PASS,nothing lost
+T09,Dead letters survive server restart,3,3,PASS,state.db
+T10,Recover: requeue all,"[200, 200, 200], 0 dead, CRM 3, notify 2","[200, 200, 200], 0 dead, CRM 3, notify 2",PASS,mock /crm and /notify
+T11,Requeue an already delivered event,404,404,PASS,not in dead letter
+T12,"Webhook down, sender resends later","connection refused, 200, 409","connection refused, 200, 409",PASS,one delivery
+T13,No real outreach,127.0.0.1 only,127.0.0.1 only,PASS,scan of URLs in code

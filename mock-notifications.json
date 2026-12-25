@@ -1,0 +1,52 @@
+[
+ {
+  "event_id": "EVENT-0011",
+  "lead_id": "LEAD-0011",
+  "segment": "Small business",
+  "status": "pending",
+  "attempt": 3,
+  "state": "ESCALATED",
+  "owner": "Swynex Sales Manager",
+  "reason": "attempt limit reached"
+ },
+ {
+  "event_id": "EVENT-0012",
+  "lead_id": "LEAD-0012",
+  "segment": "Enterprise",
+  "status": "pending",
+  "attempt": 3,
+  "state": "ESCALATED",
+  "owner": "Swynex Sales Manager",
+  "reason": "attempt limit reached"
+ },
+ {
+  "event_id": "EVENT-0013",
+  "lead_id": "LEAD-0013",
+  "segment": "Mid-market",
+  "status": "open",
+  "attempt": 3,
+  "state": "ESCALATED",
+  "owner": "Swynex Sales Manager",
+  "reason": "attempt limit reached"
+ },
+ {
+  "event_id": "EVENT-0016",
+  "lead_id": "LEAD-0016",
+  "segment": "Small business",
+  "status": "pending",
+  "attempt": 3,
+  "state": "ESCALATED",
+  "owner": "Swynex Sales Manager",
+  "reason": "attempt limit reached"
+ },
+ {
+  "event_id": "EVENT-0017",
+  "lead_id": "LEAD-0017",
+  "segment": "Mid-market",
+  "status": "pending",
+  "attempt": 3,
+  "state": "ESCALATED",
+  "owner": "Swynex Sales Manager",
+  "reason": "attempt limit reached"
+ }
+]

@@ -1,0 +1,15 @@
+T01 PASS | expected 200 ASSIGNED, CRM holds 1 | observed 200 ASSIGNED, CRM holds 1 | Normal input
+T02 PASS | expected 400, CRM calls 1 | observed 400, CRM calls 1 | Missing or empty input
+T03 PASS | expected 422, CRM calls 1 | observed 422, CRM calls 1 | Constraint violation
+T04 PASS | expected 200 | observed 200 | Corrected event after rejection
+T05 PASS | expected 10 x 409, 0 new calls | observed 10 x 409, 0 new calls | Same event repeated 10 times
+T06 PASS | expected 24 x 200, 48 x 409, CRM 15, notify 5 | observed 24 x 200, 48 x 409, CRM 15, notify 5 | 24 records sent 3 times
+T07 PASS | expected [502, 502, 502], 3 dead letters | observed [502, 502, 502], 3 dead letters | Outage: 3 events sent while mock is down
+T08 PASS | expected 502, 3 dead letters | observed 502, 3 dead letters | Requeue while still down
+T09 PASS | expected 3 | observed 3 | Dead letters survive server restart
+T10 PASS | expected [200, 200, 200], 0 dead, CRM 3, notify 2 | observed [200, 200, 200], 0 dead, CRM 3, notify 2 | Recover: requeue all
+T11 PASS | expected 404 | observed 404 | Requeue an already delivered event
+T12 PASS | expected connection refused, 200, 409 | observed connection refused, 200, 409 | Webhook down, sender resends later
+T13 PASS | expected 127.0.0.1 only | observed 127.0.0.1 only | No real outreach
+Task 04: 13/13 passed
+Task 03 regression: 18/18 passed. 24 records: {'ASSIGNED': 5, 'CLOSED': 9, 'ESCALATED': 5, 'RETRY': 5} CRM: 15 notifications: 5

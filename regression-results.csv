@@ -1,0 +1,19 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+G01,Normal input,200 crm=1 notify=0,200 crm=1 notify=0,PASS,status=open; tries={'/crm': 1}
+G02,Missing or empty input,400 crm=0 notify=0,400 crm=0 notify=0,PASS,Empty or invalid JSON; tries={}
+G03,Constraint violation (attempt 5),422 crm=0 notify=0,422 crm=0 notify=0,PASS,Missing/invalid: attempt; tries={}
+G04,Duplicate event,409 crm=0 notify=0,409 crm=0 notify=0,PASS,Duplicate event_id; tries={}
+G05,"Same event_id, different data",409 crm=0 notify=0,409 crm=0 notify=0,PASS,"Conflict: same event_id, different data; tries={}"
+G06,"Fails twice, then succeeds",200 crm=3 notify=0,200 crm=3 notify=0,PASS,status=open; tries={'/crm': 3}
+G07,Retry limit reached,502 crm=3 notify=0,502 crm=3 notify=0,PASS,"Delivery to /crm failed, moved to dead letter; tries={'/crm': 3}"
+G08,Resend of dead-letter event,409 crm=0 notify=0,409 crm=0 notify=0,PASS,"Duplicate of a dead-letter event, requeue it; tries={}"
+G09,Requeue after recovery,200 crm=1 notify=0,200 crm=1 notify=0,PASS,status=open; tries={'/crm': 1}
+G10,Permanent error is not retried,502 crm=1 notify=0,502 crm=1 notify=0,PASS,"Delivery to /crm failed, moved to dead letter; tries={'/crm': 1}"
+G11,"CRM succeeds, notification fails",502 crm=1 notify=3,502 crm=1 notify=3,PASS,"Delivery to /notify failed, moved to dead letter; tries={'/crm': 1, '/notify': 3}"
+G12,Requeue sends only the missing part,200 crm=0 notify=1,200 crm=0 notify=1,PASS,"attempt limit reached; tries={'/crm': 1, '/notify': 1}"
+G13,Delivered but reply lost,200 crm=2 notify=0,200 crm=2 notify=0,PASS,status=open; tries={'/crm': 2}
+G14,Receiver keeps one copy after resend,1,1,PASS,records for EVENT-9013 in mock /crm
+G15,Duplicate after server restart,409 crm=0 notify=0,409 crm=0 notify=0,PASS,Duplicate event_id; tries={}
+G16,Crash during retry keeps the limit,502 crm=2 notify=0,502 crm=2 notify=0,PASS,"Delivery to /crm failed, moved to dead letter; tries={'/crm': 3}"
+G17,Mock service down,502 tries=3,502 tries=3,PASS,"Delivery to /crm failed, moved to dead letter"
+G18,Replay all 24 records,"24 x 409, 0 new calls","24 x 409, 0 new calls",PASS,replay of mock-input.json

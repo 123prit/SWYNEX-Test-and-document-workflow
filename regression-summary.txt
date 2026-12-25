@@ -1,0 +1,19 @@
+G01 PASS | expected 200 crm=1 notify=0 | observed 200 crm=1 notify=0 | Normal input
+G02 PASS | expected 400 crm=0 notify=0 | observed 400 crm=0 notify=0 | Missing or empty input
+G03 PASS | expected 422 crm=0 notify=0 | observed 422 crm=0 notify=0 | Constraint violation (attempt 5)
+G04 PASS | expected 409 crm=0 notify=0 | observed 409 crm=0 notify=0 | Duplicate event
+G05 PASS | expected 409 crm=0 notify=0 | observed 409 crm=0 notify=0 | Same event_id, different data
+G06 PASS | expected 200 crm=3 notify=0 | observed 200 crm=3 notify=0 | Fails twice, then succeeds
+G07 PASS | expected 502 crm=3 notify=0 | observed 502 crm=3 notify=0 | Retry limit reached
+G08 PASS | expected 409 crm=0 notify=0 | observed 409 crm=0 notify=0 | Resend of dead-letter event
+G09 PASS | expected 200 crm=1 notify=0 | observed 200 crm=1 notify=0 | Requeue after recovery
+G10 PASS | expected 502 crm=1 notify=0 | observed 502 crm=1 notify=0 | Permanent error is not retried
+G11 PASS | expected 502 crm=1 notify=3 | observed 502 crm=1 notify=3 | CRM succeeds, notification fails
+G12 PASS | expected 200 crm=0 notify=1 | observed 200 crm=0 notify=1 | Requeue sends only the missing part
+G13 PASS | expected 200 crm=2 notify=0 | observed 200 crm=2 notify=0 | Delivered but reply lost
+G14 PASS | expected 1 | observed 1 | Receiver keeps one copy after resend
+G15 PASS | expected 409 crm=0 notify=0 | observed 409 crm=0 notify=0 | Duplicate after server restart
+G16 PASS | expected 502 crm=2 notify=0 | observed 502 crm=2 notify=0 | Crash during retry keeps the limit
+G17 PASS | expected 502 tries=3 | observed 502 tries=3 | Mock service down
+G18 PASS | expected 24 x 409, 0 new calls | observed 24 x 409, 0 new calls | Replay all 24 records
+18/18 passed. 24 records: {'ASSIGNED': 5, 'CLOSED': 9, 'ESCALATED': 5, 'RETRY': 5} CRM: 15 notifications: 5

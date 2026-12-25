@@ -1,0 +1,256 @@
+127.0.0.1 - - [25/Dec/2026 13:10:48] "GET /_calls HTTP/1.1" 200 -
+MOCK /crm EVENT-9001
+127.0.0.1 - - [25/Dec/2026 13:10:48] "POST /crm HTTP/1.1" 200 -
+200 {"event_id": "EVENT-9001", "state": "ASSIGNED", "owner": "Swynex Senior Account Executive", "reason": "status=open", "tries": {"/crm": 1}, "delivered_to": ["/crm"]}
+127.0.0.1 - - [25/Dec/2026 13:10:48] "POST /webhook/lead HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:10:48] "GET /_calls HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:10:48] "GET /_calls HTTP/1.1" 200 -
+400 {"state": "QUARANTINE", "owner": "Swynex Human Review Queue", "reason": "Empty or invalid JSON"}
+127.0.0.1 - - [25/Dec/2026 13:10:48] "POST /webhook/lead HTTP/1.1" 400 -
+127.0.0.1 - - [25/Dec/2026 13:10:48] "GET /_calls HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:10:48] "GET /_calls HTTP/1.1" 200 -
+422 {"event_id": "EVENT-9002", "state": "QUARANTINE", "owner": "Swynex Human Review Queue", "reason": "Missing/invalid: attempt"}
+127.0.0.1 - - [25/Dec/2026 13:10:48] "POST /webhook/lead HTTP/1.1" 422 -
+127.0.0.1 - - [25/Dec/2026 13:10:48] "GET /_calls HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:10:48] "GET /_calls HTTP/1.1" 200 -
+409 {"event_id": "EVENT-9001", "state": "QUARANTINE", "owner": "Swynex Human Review Queue", "reason": "Duplicate event_id"}
+127.0.0.1 - - [25/Dec/2026 13:10:48] "POST /webhook/lead HTTP/1.1" 409 -
+127.0.0.1 - - [25/Dec/2026 13:10:48] "GET /_calls HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:10:48] "GET /_calls HTTP/1.1" 200 -
+409 {"event_id": "EVENT-9001", "state": "QUARANTINE", "owner": "Swynex Human Review Queue", "reason": "Conflict: same event_id, different data"}
+127.0.0.1 - - [25/Dec/2026 13:10:48] "POST /webhook/lead HTTP/1.1" 409 -
+127.0.0.1 - - [25/Dec/2026 13:10:48] "GET /_calls HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:10:48] "POST /_fault HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:10:48] "GET /_calls HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:10:48] "POST /crm HTTP/1.1" 503 -
+EVENT-9006 /crm try 1 failed: 503
+127.0.0.1 - - [25/Dec/2026 13:10:49] "POST /crm HTTP/1.1" 503 -
+EVENT-9006 /crm try 2 failed: 503
+MOCK /crm EVENT-9006
+127.0.0.1 - - [25/Dec/2026 13:10:50] "POST /crm HTTP/1.1" 200 -
+200 {"event_id": "EVENT-9006", "state": "ASSIGNED", "owner": "Swynex Senior Account Executive", "reason": "status=open", "tries": {"/crm": 3}, "delivered_to": ["/crm"]}
+127.0.0.1 - - [25/Dec/2026 13:10:50] "POST /webhook/lead HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:10:50] "GET /_calls HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:10:50] "POST /_fault HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:10:50] "GET /_calls HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:10:50] "POST /crm HTTP/1.1" 503 -
+EVENT-9007 /crm try 1 failed: 503
+127.0.0.1 - - [25/Dec/2026 13:10:50] "POST /crm HTTP/1.1" 503 -
+EVENT-9007 /crm try 2 failed: 503
+127.0.0.1 - - [25/Dec/2026 13:10:51] "POST /crm HTTP/1.1" 503 -
+EVENT-9007 /crm try 3 failed: 503
+502 {"event_id": "EVENT-9007", "state": "ASSIGNED", "owner": "Swynex Senior Account Executive", "reason": "Delivery to /crm failed, moved to dead letter", "tries": {"/crm": 3}}
+127.0.0.1 - - [25/Dec/2026 13:10:51] "POST /webhook/lead HTTP/1.1" 502 -
+127.0.0.1 - - [25/Dec/2026 13:10:51] "GET /_calls HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:10:51] "GET /_calls HTTP/1.1" 200 -
+409 {"event_id": "EVENT-9007", "state": "QUARANTINE", "owner": "Swynex Human Review Queue", "reason": "Duplicate of a dead-letter event, requeue it"}
+127.0.0.1 - - [25/Dec/2026 13:10:51] "POST /webhook/lead HTTP/1.1" 409 -
+127.0.0.1 - - [25/Dec/2026 13:10:51] "GET /_calls HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:10:51] "POST /_fault HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:10:51] "GET /_calls HTTP/1.1" 200 -
+MOCK /crm EVENT-9007
+127.0.0.1 - - [25/Dec/2026 13:10:51] "POST /crm HTTP/1.1" 200 -
+200 {"event_id": "EVENT-9007", "state": "ASSIGNED", "owner": "Swynex Senior Account Executive", "reason": "status=open", "tries": {"/crm": 1}, "delivered_to": ["/crm"]}
+127.0.0.1 - - [25/Dec/2026 13:10:51] "POST /requeue/EVENT-9007 HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:10:51] "GET /_calls HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:10:51] "POST /_fault HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:10:51] "GET /_calls HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:10:51] "POST /crm HTTP/1.1" 400 -
+EVENT-9010 /crm try 1 failed: 400
+502 {"event_id": "EVENT-9010", "state": "ASSIGNED", "owner": "Swynex Senior Account Executive", "reason": "Delivery to /crm failed, moved to dead letter", "tries": {"/crm": 1}}
+127.0.0.1 - - [25/Dec/2026 13:10:51] "POST /webhook/lead HTTP/1.1" 502 -
+127.0.0.1 - - [25/Dec/2026 13:10:51] "GET /_calls HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:10:51] "POST /_fault HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:10:51] "GET /_calls HTTP/1.1" 200 -
+MOCK /crm EVENT-9011
+127.0.0.1 - - [25/Dec/2026 13:10:51] "POST /crm HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:10:51] "POST /notify HTTP/1.1" 503 -
+EVENT-9011 /notify try 1 failed: 503
+127.0.0.1 - - [25/Dec/2026 13:10:52] "POST /notify HTTP/1.1" 503 -
+EVENT-9011 /notify try 2 failed: 503
+127.0.0.1 - - [25/Dec/2026 13:10:53] "POST /notify HTTP/1.1" 503 -
+EVENT-9011 /notify try 3 failed: 503
+502 {"event_id": "EVENT-9011", "state": "ESCALATED", "owner": "Swynex Sales Manager", "reason": "Delivery to /notify failed, moved to dead letter", "tries": {"/crm": 1, "/notify": 3}}
+127.0.0.1 - - [25/Dec/2026 13:10:53] "POST /webhook/lead HTTP/1.1" 502 -
+127.0.0.1 - - [25/Dec/2026 13:10:53] "GET /_calls HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:10:53] "POST /_fault HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:10:53] "GET /_calls HTTP/1.1" 200 -
+MOCK /notify EVENT-9011
+127.0.0.1 - - [25/Dec/2026 13:10:53] "POST /notify HTTP/1.1" 200 -
+200 {"event_id": "EVENT-9011", "state": "ESCALATED", "owner": "Swynex Sales Manager", "reason": "attempt limit reached", "tries": {"/crm": 1, "/notify": 1}, "delivered_to": ["/crm", "/notify"]}
+127.0.0.1 - - [25/Dec/2026 13:10:53] "POST /requeue/EVENT-9011 HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:10:53] "GET /_calls HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:10:53] "POST /_fault HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:10:53] "GET /_calls HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:10:53] "POST /crm HTTP/1.1" 503 -
+EVENT-9013 /crm try 1 failed: 503
+MOCK /crm EVENT-9013
+127.0.0.1 - - [25/Dec/2026 13:10:53] "POST /crm HTTP/1.1" 200 -
+200 {"event_id": "EVENT-9013", "state": "ASSIGNED", "owner": "Swynex Senior Account Executive", "reason": "status=open", "tries": {"/crm": 2}, "delivered_to": ["/crm"]}
+127.0.0.1 - - [25/Dec/2026 13:10:53] "POST /webhook/lead HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:10:53] "GET /_calls HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:10:53] "GET /crm HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:10:54] "GET /_calls HTTP/1.1" 200 -
+409 {"event_id": "EVENT-9001", "state": "QUARANTINE", "owner": "Swynex Human Review Queue", "reason": "Duplicate event_id"}
+127.0.0.1 - - [25/Dec/2026 13:10:54] "POST /webhook/lead HTTP/1.1" 409 -
+127.0.0.1 - - [25/Dec/2026 13:10:54] "GET /_calls HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:10:54] "POST /_fault HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:10:54] "GET /_calls HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:10:54] "GET /_calls HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:10:54] "GET /_calls HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:10:54] "POST /crm HTTP/1.1" 503 -
+EVENT-9016 /crm try 1 failed: 503
+127.0.0.1 - - [25/Dec/2026 13:10:54] "GET /_calls HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:10:55] "GET /_calls HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:10:55] "POST /crm HTTP/1.1" 503 -
+EVENT-9016 /crm try 2 failed: 503
+127.0.0.1 - - [25/Dec/2026 13:10:56] "POST /crm HTTP/1.1" 503 -
+EVENT-9016 /crm try 3 failed: 503
+502 {"event_id": "EVENT-9016", "state": "ASSIGNED", "owner": "Swynex Senior Account Executive", "reason": "Delivery to /crm failed, moved to dead letter", "tries": {"/crm": 3}}
+127.0.0.1 - - [25/Dec/2026 13:10:56] "POST /webhook/lead HTTP/1.1" 502 -
+127.0.0.1 - - [25/Dec/2026 13:10:56] "GET /_calls HTTP/1.1" 200 -
+EVENT-9017 /crm try 1 failed: <urlopen error [Errno 111] Connection refused>
+EVENT-9017 /crm try 2 failed: <urlopen error [Errno 111] Connection refused>
+EVENT-9017 /crm try 3 failed: <urlopen error [Errno 111] Connection refused>
+502 {"event_id": "EVENT-9017", "state": "ASSIGNED", "owner": "Swynex Senior Account Executive", "reason": "Delivery to /crm failed, moved to dead letter", "tries": {"/crm": 3}}
+127.0.0.1 - - [25/Dec/2026 13:10:58] "POST /webhook/lead HTTP/1.1" 502 -
+200 {"event_id": "EVENT-0001", "state": "CLOSED", "owner": "No owner (archive)", "reason": "status=closed", "tries": {}, "delivered_to": []}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 200 -
+MOCK /crm EVENT-0002
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /crm HTTP/1.1" 200 -
+200 {"event_id": "EVENT-0002", "state": "RETRY", "owner": "Swynex Senior Account Executive", "reason": "status=pending", "tries": {"/crm": 1}, "delivered_to": ["/crm"]}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 200 -
+MOCK /crm EVENT-0003
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /crm HTTP/1.1" 200 -
+200 {"event_id": "EVENT-0003", "state": "ASSIGNED", "owner": "Swynex Senior Account Executive", "reason": "status=open", "tries": {"/crm": 1}, "delivered_to": ["/crm"]}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 200 -
+MOCK /crm EVENT-0004
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /crm HTTP/1.1" 200 -
+200 {"event_id": "EVENT-0004", "state": "ASSIGNED", "owner": "Swynex Senior Account Executive", "reason": "status=open", "tries": {"/crm": 1}, "delivered_to": ["/crm"]}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 200 -
+MOCK /crm EVENT-0005
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /crm HTTP/1.1" 200 -
+200 {"event_id": "EVENT-0005", "state": "ASSIGNED", "owner": "Swynex SMB Team", "reason": "status=open", "tries": {"/crm": 1}, "delivered_to": ["/crm"]}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 200 -
+200 {"event_id": "EVENT-0006", "state": "CLOSED", "owner": "No owner (archive)", "reason": "status=closed", "tries": {}, "delivered_to": []}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 200 -
+200 {"event_id": "EVENT-0007", "state": "CLOSED", "owner": "No owner (archive)", "reason": "status=closed", "tries": {}, "delivered_to": []}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 200 -
+MOCK /crm EVENT-0008
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /crm HTTP/1.1" 200 -
+200 {"event_id": "EVENT-0008", "state": "RETRY", "owner": "Swynex SMB Team", "reason": "status=pending", "tries": {"/crm": 1}, "delivered_to": ["/crm"]}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 200 -
+200 {"event_id": "EVENT-0009", "state": "CLOSED", "owner": "No owner (archive)", "reason": "status=closed", "tries": {}, "delivered_to": []}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 200 -
+MOCK /crm EVENT-0010
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /crm HTTP/1.1" 200 -
+200 {"event_id": "EVENT-0010", "state": "ASSIGNED", "owner": "Swynex Mid-Market Sales Team", "reason": "status=open", "tries": {"/crm": 1}, "delivered_to": ["/crm"]}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 200 -
+MOCK /crm EVENT-0011
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /crm HTTP/1.1" 200 -
+MOCK /notify EVENT-0011
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /notify HTTP/1.1" 200 -
+200 {"event_id": "EVENT-0011", "state": "ESCALATED", "owner": "Swynex Sales Manager", "reason": "attempt limit reached", "tries": {"/crm": 1, "/notify": 1}, "delivered_to": ["/crm", "/notify"]}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 200 -
+MOCK /crm EVENT-0012
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /crm HTTP/1.1" 200 -
+MOCK /notify EVENT-0012
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /notify HTTP/1.1" 200 -
+200 {"event_id": "EVENT-0012", "state": "ESCALATED", "owner": "Swynex Sales Manager", "reason": "attempt limit reached", "tries": {"/crm": 1, "/notify": 1}, "delivered_to": ["/crm", "/notify"]}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 200 -
+MOCK /crm EVENT-0013
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /crm HTTP/1.1" 200 -
+MOCK /notify EVENT-0013
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /notify HTTP/1.1" 200 -
+200 {"event_id": "EVENT-0013", "state": "ESCALATED", "owner": "Swynex Sales Manager", "reason": "attempt limit reached", "tries": {"/crm": 1, "/notify": 1}, "delivered_to": ["/crm", "/notify"]}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 200 -
+200 {"event_id": "EVENT-0014", "state": "CLOSED", "owner": "No owner (archive)", "reason": "status=closed", "tries": {}, "delivered_to": []}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 200 -
+200 {"event_id": "EVENT-0015", "state": "CLOSED", "owner": "No owner (archive)", "reason": "status=closed", "tries": {}, "delivered_to": []}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 200 -
+MOCK /crm EVENT-0016
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /crm HTTP/1.1" 200 -
+MOCK /notify EVENT-0016
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /notify HTTP/1.1" 200 -
+200 {"event_id": "EVENT-0016", "state": "ESCALATED", "owner": "Swynex Sales Manager", "reason": "attempt limit reached", "tries": {"/crm": 1, "/notify": 1}, "delivered_to": ["/crm", "/notify"]}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 200 -
+MOCK /crm EVENT-0017
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /crm HTTP/1.1" 200 -
+MOCK /notify EVENT-0017
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /notify HTTP/1.1" 200 -
+200 {"event_id": "EVENT-0017", "state": "ESCALATED", "owner": "Swynex Sales Manager", "reason": "attempt limit reached", "tries": {"/crm": 1, "/notify": 1}, "delivered_to": ["/crm", "/notify"]}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 200 -
+MOCK /crm EVENT-0018
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /crm HTTP/1.1" 200 -
+200 {"event_id": "EVENT-0018", "state": "RETRY", "owner": "Swynex Mid-Market Sales Team", "reason": "status=pending", "tries": {"/crm": 1}, "delivered_to": ["/crm"]}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 200 -
+200 {"event_id": "EVENT-0019", "state": "CLOSED", "owner": "No owner (archive)", "reason": "status=closed", "tries": {}, "delivered_to": []}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 200 -
+200 {"event_id": "EVENT-0020", "state": "CLOSED", "owner": "No owner (archive)", "reason": "status=closed", "tries": {}, "delivered_to": []}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 200 -
+MOCK /crm EVENT-0021
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /crm HTTP/1.1" 200 -
+200 {"event_id": "EVENT-0021", "state": "RETRY", "owner": "Swynex SMB Team", "reason": "status=pending", "tries": {"/crm": 1}, "delivered_to": ["/crm"]}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 200 -
+MOCK /crm EVENT-0022
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /crm HTTP/1.1" 200 -
+200 {"event_id": "EVENT-0022", "state": "ASSIGNED", "owner": "Swynex Senior Account Executive", "reason": "status=open", "tries": {"/crm": 1}, "delivered_to": ["/crm"]}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 200 -
+MOCK /crm EVENT-0023
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /crm HTTP/1.1" 200 -
+200 {"event_id": "EVENT-0023", "state": "RETRY", "owner": "Swynex Senior Account Executive", "reason": "status=pending", "tries": {"/crm": 1}, "delivered_to": ["/crm"]}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 200 -
+200 {"event_id": "EVENT-0024", "state": "CLOSED", "owner": "No owner (archive)", "reason": "status=closed", "tries": {}, "delivered_to": []}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:11:00] "GET /_calls HTTP/1.1" 200 -
+409 {"event_id": "EVENT-0001", "state": "QUARANTINE", "owner": "Swynex Human Review Queue", "reason": "Duplicate event_id"}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 409 -
+409 {"event_id": "EVENT-0002", "state": "QUARANTINE", "owner": "Swynex Human Review Queue", "reason": "Duplicate event_id"}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 409 -
+409 {"event_id": "EVENT-0003", "state": "QUARANTINE", "owner": "Swynex Human Review Queue", "reason": "Duplicate event_id"}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 409 -
+409 {"event_id": "EVENT-0004", "state": "QUARANTINE", "owner": "Swynex Human Review Queue", "reason": "Duplicate event_id"}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 409 -
+409 {"event_id": "EVENT-0005", "state": "QUARANTINE", "owner": "Swynex Human Review Queue", "reason": "Duplicate event_id"}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 409 -
+409 {"event_id": "EVENT-0006", "state": "QUARANTINE", "owner": "Swynex Human Review Queue", "reason": "Duplicate event_id"}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 409 -
+409 {"event_id": "EVENT-0007", "state": "QUARANTINE", "owner": "Swynex Human Review Queue", "reason": "Duplicate event_id"}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 409 -
+409 {"event_id": "EVENT-0008", "state": "QUARANTINE", "owner": "Swynex Human Review Queue", "reason": "Duplicate event_id"}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 409 -
+409 {"event_id": "EVENT-0009", "state": "QUARANTINE", "owner": "Swynex Human Review Queue", "reason": "Duplicate event_id"}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 409 -
+409 {"event_id": "EVENT-0010", "state": "QUARANTINE", "owner": "Swynex Human Review Queue", "reason": "Duplicate event_id"}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 409 -
+409 {"event_id": "EVENT-0011", "state": "QUARANTINE", "owner": "Swynex Human Review Queue", "reason": "Duplicate event_id"}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 409 -
+409 {"event_id": "EVENT-0012", "state": "QUARANTINE", "owner": "Swynex Human Review Queue", "reason": "Duplicate event_id"}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 409 -
+409 {"event_id": "EVENT-0013", "state": "QUARANTINE", "owner": "Swynex Human Review Queue", "reason": "Duplicate event_id"}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 409 -
+409 {"event_id": "EVENT-0014", "state": "QUARANTINE", "owner": "Swynex Human Review Queue", "reason": "Duplicate event_id"}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 409 -
+409 {"event_id": "EVENT-0015", "state": "QUARANTINE", "owner": "Swynex Human Review Queue", "reason": "Duplicate event_id"}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 409 -
+409 {"event_id": "EVENT-0016", "state": "QUARANTINE", "owner": "Swynex Human Review Queue", "reason": "Duplicate event_id"}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 409 -
+409 {"event_id": "EVENT-0017", "state": "QUARANTINE", "owner": "Swynex Human Review Queue", "reason": "Duplicate event_id"}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 409 -
+409 {"event_id": "EVENT-0018", "state": "QUARANTINE", "owner": "Swynex Human Review Queue", "reason": "Duplicate event_id"}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 409 -
+409 {"event_id": "EVENT-0019", "state": "QUARANTINE", "owner": "Swynex Human Review Queue", "reason": "Duplicate event_id"}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 409 -
+409 {"event_id": "EVENT-0020", "state": "QUARANTINE", "owner": "Swynex Human Review Queue", "reason": "Duplicate event_id"}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 409 -
+409 {"event_id": "EVENT-0021", "state": "QUARANTINE", "owner": "Swynex Human Review Queue", "reason": "Duplicate event_id"}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 409 -
+409 {"event_id": "EVENT-0022", "state": "QUARANTINE", "owner": "Swynex Human Review Queue", "reason": "Duplicate event_id"}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 409 -
+409 {"event_id": "EVENT-0023", "state": "QUARANTINE", "owner": "Swynex Human Review Queue", "reason": "Duplicate event_id"}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 409 -
+409 {"event_id": "EVENT-0024", "state": "QUARANTINE", "owner": "Swynex Human Review Queue", "reason": "Duplicate event_id"}
+127.0.0.1 - - [25/Dec/2026 13:11:00] "POST /webhook/lead HTTP/1.1" 409 -
+127.0.0.1 - - [25/Dec/2026 13:11:00] "GET /_calls HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:11:00] "GET /crm HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:11:00] "GET /notify HTTP/1.1" 200 -
